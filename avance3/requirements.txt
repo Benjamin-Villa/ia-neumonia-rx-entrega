@@ -1,0 +1,16 @@
+# Versiones usadas en WSL2 (Ubuntu 24.04, Python 3.12).
+# La app se probó en un entorno aparte, con tensorflow-cpu 2.21.0 y sin torch.
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+scikit-learn==1.9.1
+pillow==13.0.0
+joblib==1.6.0
+tensorflow==2.21.0
+keras==3.15.1
+# GPU: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+kagglehub==1.0.3
+jupyter==1.1.1
+ipykernel==7.4.0
+streamlit==1.67.0

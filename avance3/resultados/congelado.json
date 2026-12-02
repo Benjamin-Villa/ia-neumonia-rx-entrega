@@ -1,0 +1,174 @@
+{
+  "criterio_umbral": "mayor umbral con sensibilidad >= 0.95 en validacion",
+  "modelo_principal": "MobileNetV2 ajuste fino",
+  "modelos": {
+    "Regresión logística (baseline 1)": {
+      "archivo": null,
+      "tam": [
+        64,
+        64
+      ],
+      "umbral": 0.7340068283566574,
+      "val_0_5": {
+        "umbral": 0.5,
+        "auc": 0.9858160656985914,
+        "sensibilidad": 0.9676945668135095,
+        "especificidad": 0.9,
+        "vp": 659,
+        "fn": 22,
+        "vn": 243,
+        "fp": 27
+      },
+      "val_umbral": {
+        "umbral": 0.7340068283566574,
+        "auc": 0.9858160656985914,
+        "sensibilidad": 0.9500734214390602,
+        "especificidad": 0.937037037037037,
+        "vp": 647,
+        "fn": 34,
+        "vn": 253,
+        "fp": 17
+      }
+    },
+    "MobileNetV2 capa final (baseline 2)": {
+      "archivo": "tl_capa_final.keras",
+      "tam": [
+        224,
+        224
+      ],
+      "umbral": 0.702773928642273,
+      "val_0_5": {
+        "umbral": 0.5,
+        "auc": 0.9873062489802579,
+        "sensibilidad": 0.9632892804698973,
+        "especificidad": 0.9222222222222223,
+        "vp": 656,
+        "fn": 25,
+        "vn": 249,
+        "fp": 21
+      },
+      "val_umbral": {
+        "umbral": 0.702773928642273,
+        "auc": 0.9873062489802579,
+        "sensibilidad": 0.9500734214390602,
+        "especificidad": 0.9407407407407408,
+        "vp": 647,
+        "fn": 34,
+        "vn": 254,
+        "fp": 16
+      }
+    },
+    "CNN propia D, semilla 1": {
+      "archivo": "cnn_D_s1.keras",
+      "tam": [
+        128,
+        128
+      ],
+      "umbral": 0.178242489695549,
+      "val_0_5": {
+        "umbral": 0.5,
+        "auc": 0.9783542720400282,
+        "sensibilidad": 0.8869309838472834,
+        "especificidad": 0.9629629629629629,
+        "vp": 604,
+        "fn": 77,
+        "vn": 260,
+        "fp": 10
+      },
+      "val_umbral": {
+        "umbral": 0.178242489695549,
+        "auc": 0.9783542720400282,
+        "sensibilidad": 0.9500734214390602,
+        "especificidad": 0.9148148148148149,
+        "vp": 647,
+        "fn": 34,
+        "vn": 247,
+        "fp": 23
+      }
+    },
+    "CNN propia D, semilla 2": {
+      "archivo": "cnn_D_s2.keras",
+      "tam": [
+        128,
+        128
+      ],
+      "umbral": 0.2981652021408081,
+      "val_0_5": {
+        "umbral": 0.5,
+        "auc": 0.982792190134334,
+        "sensibilidad": 0.9309838472834068,
+        "especificidad": 0.9629629629629629,
+        "vp": 634,
+        "fn": 47,
+        "vn": 260,
+        "fp": 10
+      },
+      "val_umbral": {
+        "umbral": 0.2981652021408081,
+        "auc": 0.982792190134334,
+        "sensibilidad": 0.9500734214390602,
+        "especificidad": 0.9407407407407408,
+        "vp": 647,
+        "fn": 34,
+        "vn": 254,
+        "fp": 16
+      }
+    },
+    "CNN propia D, semilla 42": {
+      "archivo": "cnn_D_s42.keras",
+      "tam": [
+        128,
+        128
+      ],
+      "umbral": 0.11309238523244858,
+      "val_0_5": {
+        "umbral": 0.5,
+        "auc": 0.9805569152118344,
+        "sensibilidad": 0.8458149779735683,
+        "especificidad": 0.9740740740740741,
+        "vp": 576,
+        "fn": 105,
+        "vn": 263,
+        "fp": 7
+      },
+      "val_umbral": {
+        "umbral": 0.11309238523244858,
+        "auc": 0.9805569152118344,
+        "sensibilidad": 0.9500734214390602,
+        "especificidad": 0.9259259259259259,
+        "vp": 647,
+        "fn": 34,
+        "vn": 250,
+        "fp": 20
+      }
+    },
+    "MobileNetV2 ajuste fino": {
+      "archivo": "tl_ajuste_fino.keras",
+      "tam": [
+        224,
+        224
+      ],
+      "umbral": 0.8248072862625122,
+      "val_0_5": {
+        "umbral": 0.5,
+        "auc": 0.9914069723173982,
+        "sensibilidad": 0.9765051395007343,
+        "especificidad": 0.9407407407407408,
+        "vp": 665,
+        "fn": 16,
+        "vn": 254,
+        "fp": 16
+      },
+      "val_umbral": {
+        "umbral": 0.8248072862625122,
+        "auc": 0.9914069723173982,
+        "sensibilidad": 0.9500734214390602,
+        "especificidad": 0.9555555555555556,
+        "vp": 647,
+        "fn": 34,
+        "vn": 258,
+        "fp": 12
+      }
+    }
+  }
+}
