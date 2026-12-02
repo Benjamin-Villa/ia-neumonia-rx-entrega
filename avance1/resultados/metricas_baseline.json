@@ -1,0 +1,20 @@
+{
+  "conjunto": "val",
+  "n": 951,
+  "umbral": 0.5,
+  "sensibilidad": 0.9676945668135095,
+  "especificidad": 0.9,
+  "auc": 0.9858160656985914,
+  "accuracy": 0.9484752891692955,
+  "accuracy_clase_mayoritaria": 0.7160883280757098,
+  "matriz_confusion": [
+    [
+      243,
+      27
+    ],
+    [
+      22,
+      659
+    ]
+  ]
+}

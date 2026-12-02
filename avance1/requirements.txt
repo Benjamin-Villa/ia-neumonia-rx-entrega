@@ -1,0 +1,9 @@
+# Fijar versiones exactas (pip freeze) una vez que el entorno funcione: lo exige la reproducibilidad.
+numpy
+pandas
+matplotlib
+scikit-learn
+pillow
+tensorflow        # cambiar por torch + torchvision si el equipo elige PyTorch
+kagglehub         # descarga del dataset
+jupyter

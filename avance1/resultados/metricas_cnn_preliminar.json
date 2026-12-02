@@ -1,0 +1,18 @@
+{
+  "conjunto": "val",
+  "n": 951,
+  "umbral": 0.5,
+  "sensibilidad": 0.8575624082232012,
+  "especificidad": 0.7074074074074074,
+  "auc": 0.851824658726274,
+  "matriz_confusion": [
+    [
+      191,
+      79
+    ],
+    [
+      97,
+      584
+    ]
+  ]
+}
