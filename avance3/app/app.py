@@ -1,4 +1,5 @@
 """Interfaz Streamlit. Ejecutar desde avance3/ con:  streamlit run app/app.py"""
+import json
 import os
 import sys
 from pathlib import Path
@@ -32,10 +33,20 @@ if not rutas:
     st.error("No hay modelos en resultados/modelos/. Ejecuta los notebooks 04 y 05.")
     st.stop()
 
+# Modelo y umbral por defecto: la elección congelada con validación (notebook 06 §7)
+congelado = json.loads(config.ARCHIVO_CONGELADO.read_text(encoding="utf-8"))
+umbrales = {Path(m["archivo"]).stem: m["umbral"] for m in congelado["modelos"].values() if m["archivo"]}
+principal = Path(congelado["modelos"][congelado["modelo_principal"]]["archivo"]).stem
+
 nombres = list(rutas)
-preferido = nombres.index("tl_ajuste_fino") if "tl_ajuste_fino" in nombres else 0
+preferido = nombres.index(principal) if principal in nombres else 0
 nombre = st.sidebar.selectbox("Modelo", nombres, index=preferido)
-umbral = st.sidebar.slider("Umbral de decisión", 0.05, 0.95, config.UMBRAL, 0.01)
+umbral_congelado = round(umbrales.get(nombre, config.UMBRAL), 3)
+umbral = st.sidebar.slider("Umbral de decisión", 0.05, 0.95, umbral_congelado, 0.005, key=f"umbral_{nombre}")
+st.sidebar.caption(
+    f"Umbral elegido en validación para este modelo: {umbral_congelado:.3f}"
+    if nombre in umbrales else "Este modelo no tiene umbral congelado; se usa 0,5."
+)
 
 analizar, acerca = st.tabs(["Analizar radiografía", "Acerca del proyecto"])
 
@@ -47,10 +58,10 @@ with acerca:
         "- **Grad-CAM** muestra en qué se apoyó el modelo; no señala lesiones confirmadas.\n"
         "- La probabilidad del modelo no está calibrada clínicamente."
     )
-    tabla = config.DIR_RESULTADOS / "tabla_comparativa.csv"
+    tabla = config.DIR_RESULTADOS / "tabla_final.csv"
     if tabla.is_file():
-        st.subheader("Métricas en validación (preliminares)")
-        st.dataframe(pd.read_csv(tabla).round(3))
+        st.subheader("Métricas en el conjunto de prueba (umbral congelado)")
+        st.dataframe(pd.read_csv(tabla).round(3), hide_index=True)
 
 with analizar:
     archivo = st.file_uploader("Radiografía de tórax (JPG o PNG)", type=["jpg", "jpeg", "png"])
